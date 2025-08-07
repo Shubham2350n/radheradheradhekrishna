@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CU-Bot | Neon-Glass Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { /* All color variables are the same */ }
+        body { /* All body styles are the same */ }
+        
+        /* NEW: Visual Search Modal Styling */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+            display: none; align-items: center; justify-content: center; z-index: 100;
+        }
+        .modal-content {
+            background-color: var(--primary-surface-glass);
+            padding: 30px; border-radius: 20px;
+            border: 1px solid var(--glow-blue); text-align: center;
+        }
+        .modal-content h2 { color: var(--glow-blue); margin-top: 0; }
+        .image-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .image-selection img {
+            width: 150px; height: 100px; object-fit: cover;
+            border-radius: 10px; border: 2px solid transparent;
+            cursor: pointer; transition: border-color 0.3s, transform 0.3s;
+        }
+        .image-selection img:hover { border-color: var(--glow-pink); transform: scale(1.05); }
+        .modal-close {
+            margin-top: 20px; background: none; border: 1px solid #555;
+            color: #999; padding: 8px 15px; border-radius: 8px; cursor: pointer;
+        }
+        
+        /* All other styles for login, chat-widget, etc., are identical */
+    </style>
+</head>
+<body>
+
+    <!-- Dummy Login Container (identical to before) -->
+    <div id="loginContainer" class="login-container"> <!-- ... --> </div>
+
+    <!-- The Chat Widget (with one new button) -->
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header">
+             <button id="backToLoginButton" title="Back to Login"> <!-- ... --> </button>
+            <h1>CU-BOT</h1>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="message-input-container">
+            <input type="text" id="userInput" placeholder="Initiate communication..." autocomplete="off">
+            <!-- NEW: Visual Search Button added -->
+            <button id="visualSearchBtn" class="icon-btn" aria-label="Visual Search">
+                <svg viewBox="0 0 24 24" fill="white"><path d="M20.64,19.36,17,15.71a8,8,0,1,0-1.29,1.29l3.65,3.65a1,1,0,0,0,1.41,0A1,1,0,0,0,20.64,19.36ZM4,10a6,6,0,1,1,6,6A6,6,0,0,1,4,10Z"/></svg>
+            </button>
+            <button id="voiceButton" class="icon-btn" aria-label="Start voice input"> <!-- ... --> </button>
+            <button id="sendButton" class="icon-btn" aria-label="Send Message"> <!-- ... --> </button>
+        </div>
+    </div>
+
+    <!-- NEW: The Visual Search Modal -->
+    <div id="visualSearchModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Select Your Current Location</h2>
+            <div class="image-selection">
+                <img src="https://www.cuchd.in/about/assets/images/cu-sld-1.webp" alt="Campus Main Gate" onclick="handleVisualSelection('Main Gate')">
+                <img src="https://images.shiksha.com/mediadata/images/1589439148php5aZ1U4.jpeg" alt="Campus Library" onclick="handleVisualSelection('Library')">
+            </div>
+            <button id="modalCloseBtn" class="modal-close">Cancel</button>
+        </div>
+    </div>
+
+<script>
+    // Get all the DOM elements (including new ones)
+    const loginContainer = document.getElementById('loginContainer');
+    const chatWidget = document.getElementById('chatWidget');
+    // ... all other elements from before
+    const visualSearchBtn = document.getElementById('visualSearchBtn');
+    const visualSearchModal = document.getElementById('visualSearchModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    // NEW: Visual Search Logic
+    visualSearchBtn.addEventListener('click', () => {
+        visualSearchModal.style.display = 'flex';
+    });
+    modalCloseBtn.addEventListener('click', () => {
+        visualSearchModal.style.display = 'none';
+    });
+    function handleVisualSelection(locationName) {
+        visualSearchModal.style.display = 'none';
+        const initialView = document.getElementById('initialView');
+        if (initialView) { initialView.remove(); }
+        addMessage(`Okay, I see you're near the ${locationName}. Where would you like to go?`, 'bot');
+    }
+
+    // All other JavaScript functions (showChat, addMessage, speak, etc.) are identical to your perfect version.
+    // Make sure to paste the full JavaScript from the previous "perfect" response here.
+
+</script>
+</body>
+</html>
